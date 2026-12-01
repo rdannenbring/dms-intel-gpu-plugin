@@ -536,7 +536,7 @@ END {
             width: root.popoutWidth
             implicitHeight: contentLoader.item ? contentLoader.item.implicitHeight : 200
 
-            // Track the popout's REAL visibility. DankPopout hides (shouldBeVisible
+            // Track the popout's REAL visibility. DPopout hides (shouldBeVisible
             // = false) without destroying this content, so Component.onDestruction
             // alone is unreliable; watch shouldBeVisible so reopen/close works.
             Component.onCompleted: root.popoutActive = true

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Shapes
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 // Reusable 0..1 progress chart: bar | gauge | donut | pie | thermometer.
 // Uses cheap Rectangles (bar/thermometer) and GPU-accelerated QtQuick.Shapes
@@ -46,7 +47,7 @@ Item {
 
         // Horizontal-center anchored; vertical position via explicit y so we never
         // mix top/verticalCenter anchors (which QML can drop, dumping the item at 0,0).
-        DankIcon {
+        DIcon {
             id: labelIconItem
             visible: root.labelIcon.length > 0
             anchors.horizontalCenter: parent.horizontalCenter

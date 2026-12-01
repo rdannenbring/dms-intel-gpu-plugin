@@ -4,6 +4,7 @@ import qs.Common
 import qs.Modules.Plugins
 import qs.Services
 import qs.Widgets
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -81,7 +82,7 @@ PluginSettings {
         }
     }
 
-    component BoolSetting: DankToggle {
+    component BoolSetting: DToggle {
         id: boolCtl
         property string settingKey: ""
         property bool defaultValue: false
@@ -110,7 +111,7 @@ PluginSettings {
         function loadValue() { value = String(root.loadValue(settingKey, defaultValue)); }
         Component.onCompleted: loadValue()
         Connections { target: root; function onPluginServiceChanged() { choice.loadValue(); } }
-        DankDropdown {
+        DDropdown {
             width: parent.width
             text: choice.label
             description: choice.helpText
@@ -143,7 +144,7 @@ PluginSettings {
             font.weight: Font.Medium
             color: Theme.surfaceText
         }
-        DankSlider {
+        DSlider {
             width: parent.width
             value: slider.value
             minimum: slider.minimum
@@ -184,7 +185,7 @@ PluginSettings {
             color: Theme.surfaceVariantText
             wrapMode: Text.WordWrap
         }
-        DankTextField {
+        DTextField {
             width: parent.width
             text: str.value
             placeholderText: str.placeholder
@@ -217,7 +218,7 @@ PluginSettings {
         Row {
             width: parent.width
             spacing: Theme.spacingS
-            DankIconPicker {
+            DIconPicker {
                 id: picker
                 width: Math.max(200, parent.width - 32 - Theme.spacingS)
                 Component.onCompleted: if (iconSetting.value.length > 0) setIcon(iconSetting.value, "icon")
@@ -226,7 +227,7 @@ PluginSettings {
                     root.saveValue(iconSetting.settingKey, iconName);
                 }
             }
-            DankActionButton {
+            DActionButton {
                 anchors.verticalCenter: parent.verticalCenter
                 iconName: "close"
                 tooltipText: "Use default icon"
@@ -334,7 +335,7 @@ PluginSettings {
     // ====================================================================
     // Tabs
     // ====================================================================
-    DankTabBar {
+    DTabBar {
         width: parent.width
         tabHeight: 48
         currentIndex: root.currentTab
