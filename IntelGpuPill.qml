@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -105,7 +106,7 @@ Item {
 
                 // Stacked-above label for linear charts (vertical bar has the room);
                 // round charts show the label inside the chart instead.
-                DankIcon {
+                DIcon {
                     visible: root.pluginRoot.showChart(vMetric.modelData) && !root.pluginRoot.chartIsRound(vMetric.modelData) && root.pluginRoot.chartLabelIcon(vMetric.modelData) !== ""
                     anchors.horizontalCenter: parent.horizontalCenter
                     name: root.pluginRoot.chartLabelIcon(vMetric.modelData)
